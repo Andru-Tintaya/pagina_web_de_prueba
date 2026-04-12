@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso Emprendedor | MiZona</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+            padding: 20px;
+        }
+        .login-card {
+            background: var(--bg-white);
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-md);
+            width: 100%;
+            max-width: 400px;
+        }
+        .login-card h2 { margin-bottom: 10px; color: var(--accent); }
+        .login-card p { color: var(--text-muted); margin-bottom: 25px; font-size: 0.9rem; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.85rem; }
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--bg-main);
+        }
+        .btn-enter {
+            width: 100%;
+            padding: 12px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .error-msg { color: #ef4444; font-size: 0.8rem; margin-top: 10px; display: none; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo" onclick="location.href='index.html'">MiZona</div>
+    </nav>
+
+    <div class="login-container">
+        <div class="login-card">
+            <h2>Panel de Gestión</h2>
+            <p>Ingresa tus credenciales para administrar tu negocio.</p>
+            <div class="form-group">
+                <label>Usuario</label>
+                <input type="text" id="userInput" placeholder="Ej: usuario">
+            </div>
+            <div class="form-group">
+                <label>Contraseña</label>
+                <input type="password" id="passInput" placeholder="••••••••">
+            </div>
+            <button class="btn-enter" onclick="handleLogin()">Entrar al Panel</button>
+            <p id="errorLog" class="error-msg">❌ Usuario o contraseña incorrectos.</p>
+        </div>
+    </div>
+
+    <script>
+        function handleLogin() {
+            const user = document.getElementById('userInput').value;
+            const pass = document.getElementById('passInput').value;
+            const error = document.getElementById('errorLog');
+
+            if(user === "usuario" && pass === "usuario123") {
+                window.location.href = "dashboard.html";
+            } else {
+                error.style.display = "block";
+            }
+        }
+    </script>
+</body>
+</html>

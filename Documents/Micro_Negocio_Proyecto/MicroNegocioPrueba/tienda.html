@@ -3,56 +3,359 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Perfil de Negocio | MiZona</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Panadería Don Julio | MiZona</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-main: #f8fafc;
+            --white: #ffffff;
+            --accent: #1e293b;
+            --accent-light: #334155;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --primary: #059669; /* Verde éxito */
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+        body { background-color: var(--bg-main); color: var(--text-main); padding-bottom: 80px; }
+
+        /* NAVBAR */
+        .navbar {
+            background: var(--white);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 800; color: var(--accent); cursor: pointer; }
+        .btn-back { text-decoration: none; color: var(--text-muted); font-weight: 600; font-size: 0.9rem; }
+
+        /* HEADER TIENDA */
+        .shop-banner {
+            height: 200px;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1517433456452-f9633a875f6f?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .shop-header {
+            max-width: 1000px;
+            margin: -60px auto 30px;
+            padding: 0 20px;
+            display: flex;
+            align-items: flex-end;
+            gap: 20px;
+        }
+
+        .shop-logo-circle {
+            width: 120px;
+            height: 120px;
+            background: white;
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .shop-logo-circle img { width: 100%; height: 100%; object-fit: cover; }
+
+        .shop-info-text h1 { font-size: 2rem; color: var(--accent); }
+        .shop-info-text p { color: var(--text-muted); }
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #dcfce7;
+            color: #166534;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-top: 5px;
+        }
+
+        /* FILTROS */
+        .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+        
+        .product-filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            border: 1px solid var(--border);
+            background: white;
+            border-radius: 25px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: 0.3s;
+        }
+
+        .filter-btn.active { background: var(--accent); color: white; border-color: var(--accent); }
+
+        /* GRID PRODUCTOS */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .product-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+        .product-card img { width: 100%; height: 180px; object-fit: cover; }
+        
+        .product-details { padding: 20px; }
+        .product-details h4 { font-size: 1.1rem; margin-bottom: 8px; }
+        .price { color: var(--primary); font-weight: 800; font-size: 1.2rem; margin-bottom: 15px; }
+
+        /* BOTONES PEDIDO */
+        .qty-control {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 15px;
+            gap: 10px;
+        }
+
+        .qty-btn {
+            width: 35px;
+            height: 35px;
+            border: 1px solid var(--border);
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-add-cart {
+            flex-grow: 1;
+            padding: 10px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        /* BARRA INFERIOR CARRITO (FLOTANTE) */
+        .cart-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 500px;
+            background: var(--accent);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            display: none; /* Se activa por JS */
+            z-index: 2000;
+        }
+
+        .btn-send-whatsapp {
+            background: #25d366;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* RESPONSIVO */
+        @media (max-width: 600px) {
+            .shop-header { flex-direction: column; align-items: center; text-align: center; }
+            .shop-logo-circle { width: 100px; height: 100px; }
+        }
+    </style>
 </head>
-<body class="bg-light">
+<body>
 
     <nav class="navbar">
         <div class="logo" onclick="location.href='index.html'">MiZona</div>
-        <a href="index.html" class="btn-back">← Volver al Inicio</a>
+        <a href="index.html" class="btn-back"><i class="fas fa-arrow-left"></i> Volver</a>
     </nav>
 
+    <div class="shop-banner"></div>
+
     <header class="shop-header">
-        <div class="shop-info-container">
-            <div class="shop-logo-circle">
-                <img src="https://via.placeholder.com/100" alt="Logo">
-            </div>
-            <div class="shop-text">
-                <h1>Panadería "Don Julio"</h1>
-                <p>Pan artesanal horneado a leña todos los días.</p>
-            </div>
+        <div class="shop-logo-circle">
+            <img src="https://www.opinion.com.bo/media/opinion/images/2015/05/03/2015S6003.jpg" alt="Don Julio">
+        </div>
+        <div class="shop-info-text">
+            <h1>Panadería "Don Julio"</h1>
+            <p><i class="fas fa-map-marker-alt"></i> Cochabamba, Calle Falsía #123</p>
+            <span class="status-badge">Abierto ahora</span>
         </div>
     </header>
 
     <main class="container">
         <div class="product-filters">
-            <button class="active">Todos</button>
-            <button>Panes</button>
-            <button>Masitas</button>
+            <button class="filter-btn active" onclick="filterCategory('todos')">Todos</button>
+            <button class="filter-btn" onclick="filterCategory('panes')">Panes</button>
+            <button class="filter-btn" onclick="filterCategory('masitas')">Masitas</button>
+            <button class="filter-btn" onclick="filterCategory('especiales')">Especiales</button>
         </div>
 
-        <div class="product-grid">
-            <div class="product-card">
-                <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=300&q=80" alt="Producto">
+        <div class="product-grid" id="productGrid">
+            <div class="product-card" data-category="panes">
+                <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=300&q=80" alt="Marraqueta">
                 <div class="product-details">
                     <h4>Marraqueta Tradicional</h4>
-                    <p class="price">Bs. 0.50 c/u</p>
-                    <button class="btn-whatsapp">Pedir por WhatsApp</button>
+                    <p class="price">Bs. 0.50</p>
+                    <div class="qty-control">
+                        <button class="qty-btn" onclick="updateQty('marraqueta', -1)">-</button>
+                        <span id="qty-marraqueta">0</span>
+                        <button class="qty-btn" onclick="updateQty('marraqueta', 1)">+</button>
+                        <button class="btn-add-cart" onclick="addToCart('Marraqueta', 0.50, 'marraqueta')">Añadir</button>
+                    </div>
                 </div>
             </div>
 
-            <div class="product-card">
-                <img src="https://images.unsplash.com/photo-1598373182133-52452f7691ef?auto=format&fit=crop&w=300&q=80" alt="Producto">
+            <div class="product-card" data-category="panes">
+                <img src="https://images.unsplash.com/photo-1598373182133-52452f7691ef?auto=format&fit=crop&w=300&q=80" alt="Integral">
                 <div class="product-details">
-                    <h4>Pan Integral de Avena</h4>
-                    <p class="price">Bs. 12.00 / bolsa</p>
-                    <button class="btn-whatsapp">Pedir por WhatsApp</button>
+                    <h4>Pan Integral Avena</h4>
+                    <p class="price">Bs. 12.00</p>
+                    <div class="qty-control">
+                        <button class="qty-btn" onclick="updateQty('integral', -1)">-</button>
+                        <span id="qty-integral">0</span>
+                        <button class="qty-btn" onclick="updateQty('integral', 1)">+</button>
+                        <button class="btn-add-cart" onclick="addToCart('Pan Integral', 12.00, 'integral')">Añadir</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="masitas">
+                <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=300&q=80" alt="Cuñapé">
+                <div class="product-details">
+                    <h4>Cuñapé Abizcochado</h4>
+                    <p class="price">Bs. 25.00</p>
+                    <div class="qty-control">
+                        <button class="qty-btn" onclick="updateQty('cunape', -1)">-</button>
+                        <span id="qty-cunape">0</span>
+                        <button class="qty-btn" onclick="updateQty('cunape', 1)">+</button>
+                        <button class="btn-add-cart" onclick="addToCart('Cuñapé', 25.00, 'cunape')">Añadir</button>
+                    </div>
                 </div>
             </div>
         </div>
     </main>
 
-    <script src="main.js"></script>
+    <div id="cartBar" class="cart-bar">
+        <div>
+            <span id="itemsCount">0</span> productos seleccionado(s)
+            <div style="font-weight: 800; font-size: 1.1rem;">Total: Bs. <span id="totalPrice">0.00</span></div>
+        </div>
+        <button class="btn-send-whatsapp" onclick="sendOrder()">
+            <i class="fab fa-whatsapp"></i> Pedir
+        </button>
+    </div>
+
+    <script>
+        let cart = {};
+        let quantities = {
+            marraqueta: 0,
+            integral: 0,
+            cunape: 0
+        };
+
+        // Actualizar número en pantalla
+        function updateQty(id, change) {
+            quantities[id] = Math.max(0, quantities[id] + change);
+            document.getElementById(`qty-${id}`).innerText = quantities[id];
+        }
+
+        // Añadir al objeto carrito
+        function addToCart(name, price, id) {
+            if (quantities[id] > 0) {
+                cart[name] = {
+                    qty: quantities[id],
+                    price: price
+                };
+                renderCartBar();
+            }
+        }
+
+        // Mostrar barra de carrito
+        function renderCartBar() {
+            let totalItems = 0;
+            let totalMoney = 0;
+            
+            for (let item in cart) {
+                totalItems += cart[item].qty;
+                totalMoney += (cart[item].qty * cart[item].price);
+            }
+
+            if (totalItems > 0) {
+                document.getElementById('cartBar').style.display = 'flex';
+                document.getElementById('itemsCount').innerText = totalItems;
+                document.getElementById('totalPrice').innerText = totalMoney.toFixed(2);
+            }
+        }
+
+        // Enviar a WhatsApp Real
+        function sendOrder() {
+    // El número debe ir sin el "+" y sin espacios: 591 + 69958368
+    let phone = "59169958368"; 
+    let message = "¡Hola! 👋 Quisiera realizar un pedido desde MiZona:%0A%0A";
+    let totalMoney = 0;
+
+    // Recorremos el carrito para armar la lista
+    for (let item in cart) {
+        let subtotal = cart[item].qty * cart[item].price;
+        message += `• ${cart[item].qty} x ${item} (Bs. ${subtotal.toFixed(2)})%0A`;
+        totalMoney += subtotal;
+    }
+
+    message += `%0A*Total a pagar: Bs. ${totalMoney.toFixed(2)}*%0A%0A¿Me confirman si tienen disponibilidad?`;
+    
+    // Abrir WhatsApp en una nueva pestaña
+    window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+}
+        // Filtro de categorías
+        function filterCategory(cat) {
+            const cards = document.querySelectorAll('.product-card');
+            const btns = document.querySelectorAll('.filter-btn');
+            
+            btns.forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+
+            cards.forEach(card => {
+                if(cat === 'todos' || card.getAttribute('data-category') === cat) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
 </body>
 </html>
